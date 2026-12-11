@@ -1,0 +1,32 @@
+{
+  "name": "@rrglab/financial-research-sdk",
+  "version": "0.1.0",
+  "description": "Reproducible, point-in-time financial research and read-only market data adapters",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./metatrader": "./src/metatrader.mjs"
+  },
+  "bin": {
+    "financial-research": "./src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "schemas"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/research.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rrglab/financial-research-sdk.git"
+  }
+}

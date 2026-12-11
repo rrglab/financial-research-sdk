@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Financial OHLCV archive v1",
+  "type": "object",
+  "required": ["schema","instrument","provider","sourceRef","rightsBasis","retrievedAt","availability","bars"],
+  "properties": {
+    "schema": {"const":"financial-bars/v1"},
+    "instrument": {"type":"string","minLength":1},
+    "provider": {"type":"string","minLength":1},
+    "sourceRef": {"type":"string","minLength":1},
+    "rightsBasis": {"type":"string","minLength":1},
+    "retrievedAt": {"type":"string","format":"date-time"},
+    "availability": {"enum":["retrieval_only","declared_point_in_time"]},
+    "archiveDigest": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "bars": {"type":"array","items":{
+      "type":"object",
+      "required":["start","end","open","high","low","close","volume"],
+      "properties":{
+        "start":{"type":"string","format":"date-time"},
+        "end":{"type":"string","format":"date-time"},
+        "availableAt":{"type":"string","format":"date-time"},
+        "open":{"type":"number","exclusiveMinimum":0},
+        "high":{"type":"number","exclusiveMinimum":0},
+        "low":{"type":"number","exclusiveMinimum":0},
+        "close":{"type":"number","exclusiveMinimum":0},
+        "volume":{"type":"number","minimum":0}
+      }
+    }}
+  },
+  "if":{"properties":{"availability":{"const":"declared_point_in_time"}}},
+  "then":{"properties":{"bars":{"items":{"required":["availableAt"]}}}}
+}
