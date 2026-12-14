@@ -1,6 +1,6 @@
 # Financial Research SDK
 
-An open-source, dependency-free toolkit for reproducible financial research.
+A source-available, dependency-free toolkit for reproducible financial research.
 Collect market observations, preserve their origin and availability, replay
 historical decisions, and compare candidate outcomes against transparent
 reference baselines. Built by REHT Research Group.
@@ -169,7 +169,10 @@ and independent evaluation instruments are welcome. Include synthetic tests,
 document assumptions and limitations, and do not include private data or
 credentials.
 
-License: MIT.
+License: [RSAL 1.0](LICENSE), source-available.
 
 CI template: copy `ci/github-actions.yml` into `.github/workflows/ci.yml`
 to enable GitHub Actions with appropriate workflow permissions.
+
+## Licensing (prospective)
+[RSAL 1.0](LICENSE): up to two commercial human users free; from the third a commercial license is required. AI agents do not count. Prior MIT grants remain valid. [Paid subscriptions](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
